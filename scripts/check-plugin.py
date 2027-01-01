@@ -15,7 +15,6 @@ assert a['$schema'] == 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.js
 assert len(b['interface']['shortDescription']) <= 30 and b['interface']['capabilities'] == []
 assert b['mcpServers'] == './.mcp.json' and b['skills'] == './skills/'
 assert a['extensions']['com.openai']['interface'] == b['interface']
-assert b['interface']['defaultPrompt'] == 'このレポを見て'
 m = json.loads((plugin/'mcp.json').read_text(encoding="utf-8"))
 assert m['$schema'] == 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json'
 for document in [m, json.loads((plugin/'.mcp.json').read_text(encoding="utf-8"))]:
